@@ -1,0 +1,8 @@
+@import "tailwindcss";
+/* Global design tokens */
+:root {
+  --bg-body: 248 250 252;
+}
+body {
+  @apply bg-slate-50 text-slate-900;
+}

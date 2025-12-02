@@ -1,0 +1,67 @@
+<section class="bg-gradient-to-b from-sky-50 to-slate-50">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-24 pb-10 sm:px-6 lg:flex-row lg:items-center lg:pb-16 lg:pt-28 lg:px-8"
+  >
+    <div class="max-w-xl space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-600">
+        Modern store
+      </p>
+      <h1
+        class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+      >
+        Minimal, clean, and fast
+        <span class="block text-sky-600">e‑commerce experience.</span>
+      </h1>
+      <p class="text-sm text-slate-600 sm:text-base">
+        Browse carefully curated products with a distraction‑free design,
+        smooth animations, and instant cart updates powered by Angular
+        signals.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <app-button routerLink="/">Start shopping</app-button>
+        <app-button variant="ghost" routerLink="/cart">
+          View cart
+        </app-button>
+      </div>
+    </div>
+
+    <div
+      class="flex-1 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur sm:p-6"
+    >
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div
+          class="aspect-square rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500"
+        ></div>
+        <div class="space-y-3">
+          <div class="h-16 rounded-xl bg-slate-100"></div>
+          <div class="h-16 rounded-xl bg-slate-100"></div>
+          <div class="h-16 rounded-xl bg-slate-100"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8">
+  <div class="mb-6 flex items-center justify-between gap-3">
+    <h2 class="text-lg font-semibold text-slate-900">Featured products</h2>
+    <p class="text-xs text-slate-500">
+      {{ products().length }} items available
+    </p>
+  </div>
+
+  <app-loader *ngIf="loading()" label="Loading products..."></app-loader>
+
+  <app-error-state
+    *ngIf="!loading() && error()"
+    [message]="error()!"
+    [showRetry]="true"
+    [onRetry]="reload"
+  ></app-error-state>
+
+  <app-product-list
+    *ngIf="!loading() && !error()"
+    [products]="products()"
+    (addToCart)="handleAddToCart($event)"
+  ></app-product-list>
+</section>

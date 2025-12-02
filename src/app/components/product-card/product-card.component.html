@@ -1,0 +1,55 @@
+<article
+  class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+>
+  <a
+    [routerLink]="['/product', product._id]"
+    class="relative block aspect-[4/3] overflow-hidden bg-slate-100"
+  >
+    <img
+      [src]="product.image"
+      [alt]="product.title"
+      class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 transition group-hover:opacity-100"
+    ></div>
+    <div class="absolute left-3 top-3 flex flex-col gap-2 text-xs font-medium">
+      <app-badge color="success" *ngIf="product.category">
+        {{ product.category }}
+      </app-badge>
+    </div>
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-4">
+    <div class="flex-1 space-y-1">
+      <h3
+        class="line-clamp-2 text-sm font-semibold text-slate-900 group-hover:text-sky-600"
+      >
+        {{ product.title }}
+      </h3>
+      <app-rating [value]="4.5"></app-rating>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <p class="text-base font-semibold text-slate-900">
+        ₹{{ product.price}}
+        <!-- ₹{{ product.price | number : '1.0-0' }} -->
+      </p>
+    </div>
+
+    <div class="mt-1 flex gap-2">
+      <app-button class="flex-1" (click)="add.emit(product)">
+        <span class="material-symbols-rounded text-base">
+          Add to cart
+        </span>
+        <!-- <span>Add to cart</span> -->
+      </app-button>
+      <a
+        [routerLink]="['/product', product._id]"
+        class="flex items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+      >
+        Quick view
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,8 @@
+<div class="flex items-center gap-1 text-amber-400 text-sm">
+  <ng-container *ngFor="let star of stars; index as i">
+    <span class="material-symbols-rounded text-base">
+      {{ i < value ? 'star' : 'star_half' }}
+    </span>
+  </ng-container>
+  <span class="ml-1 text-xs text-slate-500">{{ value.toFixed(1) }}</span>
+</div>

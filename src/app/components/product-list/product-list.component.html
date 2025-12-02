@@ -1,0 +1,16 @@
+<div
+  class="grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
+  *ngIf="products?.length; else empty"
+>
+  <app-product-card
+    *ngFor="let product of products"
+    [product]="product"
+    (add)="addToCart.emit($event)"
+  ></app-product-card>
+</div>
+
+<ng-template #empty>
+  <p class="py-10 text-center text-sm text-slate-500">
+    No products found.
+  </p>
+</ng-template>
