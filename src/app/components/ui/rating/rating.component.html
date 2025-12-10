@@ -1,8 +1,27 @@
-<div class="flex items-center gap-1 text-amber-400 text-sm">
-  <ng-container *ngFor="let star of stars; index as i">
-    <span class="material-symbols-rounded text-base">
-      {{ i < value ? 'star' : 'star_half' }}
-    </span>
+<div class="flex items-center gap-1 text-amber-400" [ngClass]="iconSizeClasses">
+  <!-- full stars -->
+  <ng-container *ngFor="let _ of [].constructor(fullStars)">
+    <mat-icon class="text-[18px]!">star</mat-icon>
   </ng-container>
-  <span class="ml-1 text-xs text-slate-500">{{ value.toFixed(1) }}</span>
+
+  <!-- half star -->
+  <mat-icon
+    *ngIf="hasHalfStar"
+    class="text-[18px]!"
+  >
+    star_half
+  </mat-icon>
+
+  <!-- empty stars -->
+  <ng-container *ngFor="let _ of [].constructor(emptyStars)">
+    <mat-icon class="text-[18px]! text-slate-200">star</mat-icon>
+  </ng-container>
+
+  <!-- numeric value + reviews -->
+  <span class="ml-1 text-[11px] text-slate-600">
+    {{ displayValue }}
+    <span *ngIf="reviews !== undefined" class="text-slate-400">
+      ({{ reviews }} reviews)
+    </span>
+  </span>
 </div>

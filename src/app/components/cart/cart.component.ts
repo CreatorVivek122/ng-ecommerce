@@ -3,11 +3,12 @@ import { NgIf, NgFor } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { EcommerceStoreService } from '../../store/ecommerce.store';
 import { ButtonComponent } from '../ui/button/button.component';
+import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [NgIf, NgFor, RouterLink, ButtonComponent],
+  imports: [NgIf, NgFor, RouterLink, ButtonComponent, MatIcon],
   templateUrl: './cart.component.html',
 })
 export class CartComponent {

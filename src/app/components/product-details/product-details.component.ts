@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { NgIf, NgFor, CommonModule } from '@angular/common';
 import { EcommerceStoreService } from '../../store/ecommerce.store';
 import { LoaderComponent } from '../ui/loader/loader.component';
@@ -8,13 +8,13 @@ import { ButtonComponent } from '../ui/button/button.component';
 import { BadgeComponent } from '../ui/badge/badge.component';
 import { RatingComponent } from '../ui/rating/rating.component';
 import { ProductListComponent } from '../product-list/product-list.component';
-
+import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'app-product-details',
   standalone: true,
   imports: [
     NgIf,
-    
+    MatIconModule,
     RouterLink,
     LoaderComponent,
     ErrorStateComponent,
@@ -22,7 +22,7 @@ import { ProductListComponent } from '../product-list/product-list.component';
     BadgeComponent,
     RatingComponent,
     ProductListComponent,
-    CommonModule
+    CommonModule,
   ],
   templateUrl: './product-details.component.html',
 })
@@ -62,5 +62,13 @@ export class ProductDetailsComponent implements OnInit {
 
   addToCart(item: any) {
     this.store.addToCart(item);
+  }
+
+  productRating(item: any): number {
+    return 4 + (Number(item.price) % 10) / 10;
+  }
+
+  productReviews(item: any): number {
+    return 50 + (Number(item.price) % 50);
   }
 }

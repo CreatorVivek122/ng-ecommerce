@@ -1,0 +1,263 @@
+<section class="mx-auto max-w-6xl px-4 pt-24 pb-14 sm:px-6 lg:px-8">
+  <!-- top nav breadcrumb -->
+  <div class="mb-6 flex items-center justify-between">
+    <div class="flex items-center gap-2 text-xs text-slate-500">
+      <a routerLink="/cart" class="hover:text-slate-900">Cart</a>
+      <span>/</span>
+      <span class="text-slate-900 font-medium">Shipping</span>
+      <span>/</span>
+      <span>Payment</span>
+    </div>
+    <a routerLink="/cart" class="inline-flex items-center text-xs text-slate-500 hover:text-sky-600">
+      <mat-icon class="text-base! mr-1">arrow_back</mat-icon>
+      Back to cart
+    </a>
+  </div>
+
+  <div
+    class="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+    <!-- LEFT: SHIPPING FORM -->
+    <div class="space-y-8 border-b border-slate-100 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+      <div class="space-y-1">
+        <h2 class="text-base font-semibold text-slate-900">
+          Shipping address
+        </h2>
+        <p class="text-xs text-slate-500">
+          Enter your details and shipping information.
+        </p>
+      </div>
+
+      <form class="space-y-6">
+        <!-- name row -->
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              First name*
+            </label>
+            <input type="text"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+              placeholder="Divyansh" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              Last name*
+            </label>
+            <input type="text"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+              placeholder="Agarwal" />
+          </div>
+        </div>
+
+        <!-- email / phone -->
+        <div class="grid gap-3 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              Email*
+            </label>
+            <input type="email"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+              placeholder="you@example.com" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              Phone number*
+            </label>
+            <div class="flex gap-2">
+              <select
+                class="w-20 rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white">
+                <option>IND</option>
+                <option>US</option>
+                <option>EU</option>
+              </select>
+              <input type="tel"
+                class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+                placeholder="+91 9876543210" />
+            </div>
+          </div>
+        </div>
+
+        <!-- city / state / zip -->
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              City*
+            </label>
+            <input type="text"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+              placeholder="Bangalore" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              State*
+            </label>
+            <input type="text"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+              placeholder="Karnataka" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-medium text-slate-700">
+              Zip code*
+            </label>
+            <input type="text"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+              placeholder="560021" />
+          </div>
+        </div>
+
+        <!-- description -->
+        <div class="space-y-1">
+          <label class="block text-xs font-medium text-slate-700">
+            Description*
+          </label>
+          <textarea rows="3"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-slate-400 focus:bg-white"
+            placeholder="Enter delivery instructions..."></textarea>
+        </div>
+      </form>
+
+      <!-- shipping method -->
+      <div class="space-y-3 pt-4">
+        <h3 class="text-sm font-semibold text-slate-900">
+          Shipping method
+        </h3>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <!-- free -->
+          <button type="button" (click)="selectedShipping = 'free'" class="flex flex-col items-start rounded-2xl border px-4 py-3 text-left text-xs transition
+              hover:border-slate-400" [ngClass]="selectedShipping === 'free'
+              ? 'border-slate-900 bg-slate-50'
+              : 'border-slate-200 bg-white'">
+            <div class="mb-1 flex w-full items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400">
+                  <div class="h-2 w-2 rounded-full" [ngClass]="selectedShipping === 'free'
+                      ? 'bg-slate-900'
+                      : 'bg-transparent'"></div>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-900">
+                  Free shipping
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-900">
+                ₹0
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500">7‑20 days</p>
+          </button>
+
+          <!-- express -->
+          <button type="button" (click)="selectedShipping = 'express'" class="flex flex-col items-start rounded-2xl border px-4 py-3 text-left text-xs transition
+              hover:border-slate-400" [ngClass]="selectedShipping === 'express'
+              ? 'border-slate-900 bg-slate-50'
+              : 'border-slate-200 bg-white'">
+            <div class="mb-1 flex w-full items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400">
+                  <div class="h-2 w-2 rounded-full" [ngClass]="selectedShipping === 'express'
+                      ? 'bg-slate-900'
+                      : 'bg-transparent'"></div>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-900">
+                  Express shipping
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-900">
+                ₹90
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500">1‑3 days</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <aside class="space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-base font-semibold text-slate-900">
+          Your cart
+        </h2>
+        <p class="text-xs text-slate-500">
+          {{ cart().length }} items
+        </p>
+      </div>
+
+      <!-- items -->
+      <div class="space-y-3">
+        <div *ngFor="let item of cart()" class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="h-12 w-12 overflow-hidden rounded-xl bg-slate-100">
+              <img [src]="item.product.image" [alt]="item.product.title" class="h-full w-full object-cover" />
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-xs font-medium text-slate-900 line-clamp-1">
+                {{ item.product.title }}
+              </p>
+              <p class="text-[11px] text-slate-500">
+                Qty {{ item.quantity }}
+              </p>
+            </div>
+          </div>
+          <p class="text-xs font-semibold text-slate-900">
+            ₹{{ (item.product.price * item.quantity).toFixed(0) }}
+          </p>
+        </div>
+      </div>
+
+      <!-- discount code -->
+      <div class="flex flex-col gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-base! text-slate-400">local_offer</mat-icon>
+          <input type="text" name="discount" [(ngModel)]="discountCode" placeholder="Discount code"
+            class="flex-1 bg-transparent text-xs text-slate-700 outline-none placeholder:text-slate-400" />
+          <button type="button" class="text-xs font-semibold text-slate-900 hover:text-sky-600"
+            (click)="applyDiscount()">
+            Apply
+          </button>
+
+        </div>
+
+        <p *ngIf="applyError" class="text-[11px] text-rose-500 mt-1">
+          {{ applyError }}
+        </p>
+        <p *ngIf="appliedCouponCode && !applyError" class="text-[11px] text-emerald-600 mt-1">
+          Coupon {{ appliedCouponCode }} applied. You saved ₹{{ discountAmount.toFixed(0) }}.
+        </p>
+      </div>
+
+
+
+      <!-- totals -->
+      <dl class="space-y-2 text-xs text-slate-600">
+        <div class="flex items-center justify-between">
+          <dt>Subtotal</dt>
+          <dd>₹{{ subtotal.toFixed(0) }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt>Shipping</dt>
+          <dd>₹{{ shipping.toFixed(0) }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="inline-flex items-center gap-1">
+            Estimated taxes
+            <mat-icon class="text-[14px]! text-slate-400">info</mat-icon>
+          </dt>
+          <dd>₹{{ estimatedTax.toFixed(0) }}</dd>
+        </div>
+        <div *ngIf="discountAmountSignal() > 0" class="flex justify-between text-emerald-600">
+          <dt>Discount ({{ appliedCouponCode }})</dt>
+          <dd>-₹{{ discountAmountSignal().toFixed(0) }}</dd>
+        </div>
+
+        <div class="flex justify-between border-t pt-2 text-sm font-semibold">
+          <dt>Total</dt>
+          <dd>₹{{ total.toFixed(0) }}</dd>
+        </div>
+      </dl>
+
+      <!-- CTA -->
+      <app-button class="w-full mt-2 bg-black! hover:bg-slate-900!" (click)="proceedToPayment()">
+        Continue to payment
+      </app-button>
+    </aside>
+  </div>
+</section>

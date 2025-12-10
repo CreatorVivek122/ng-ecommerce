@@ -5,6 +5,7 @@ import { ProductListComponent } from '../product-list/product-list.component';
 import { LoaderComponent } from '../ui/loader/loader.component';
 import { ErrorStateComponent } from '../ui/error-state/error-state.component';
 import { ButtonComponent } from '../ui/button/button.component';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-home',
@@ -13,9 +14,10 @@ import { ButtonComponent } from '../ui/button/button.component';
     NgIf,
     ProductListComponent,
     LoaderComponent,
+    RouterLink,
     ErrorStateComponent,
-    ButtonComponent,
-  ],
+    ButtonComponent
+],
   templateUrl: './home.component.html',
 })
 export class HomeComponent implements OnInit {

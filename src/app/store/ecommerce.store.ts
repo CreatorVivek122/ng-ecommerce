@@ -1,14 +1,10 @@
 import { inject, Injectable } from '@angular/core';
-import {
-  patchState,
-  signalStore,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
+import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
 import { tapResponse } from '@ngrx/operators';
 import { Product, CartItem } from '../models';
 import { ProductService } from '../services/product.service';
 import { firstValueFrom } from 'rxjs';
+import { withStorageSync } from '@angular-architects/ngrx-toolkit';
 
 export interface EcommerceState {
   products: Product[];
@@ -29,6 +25,16 @@ const initialState: EcommerceState = {
 export const EcommerceStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
+
+  withStorageSync({
+    key: 'key',
+    select: ({ products, cart, selectedProduct }) => ({
+      products,
+      cart,
+      selectedProduct,
+    }),
+  }),
+
   withMethods((store, productService = inject(ProductService)) => ({
     async loadProducts() {
       patchState(store, { loading: true, error: null });
@@ -46,9 +52,7 @@ export const EcommerceStore = signalStore(
     async loadSingleProduct(id: string) {
       patchState(store, { loading: true, error: null, selectedProduct: null });
       try {
-        const product = await firstValueFrom(
-          productService.getProductById(id)
-        );
+        const product = await firstValueFrom(productService.getProductById(id));
         patchState(store, { selectedProduct: product, loading: false });
       } catch (err: any) {
         patchState(store, {
@@ -73,9 +77,7 @@ export const EcommerceStore = signalStore(
     },
 
     removeFromCart(productId: string) {
-      const updated = store
-        .cart()
-        .filter((c) => c.product._id !== productId);
+      const updated = store.cart().filter((c) => c.product._id !== productId);
       patchState(store, { cart: updated });
     },
 
@@ -88,9 +90,9 @@ export const EcommerceStore = signalStore(
         this.removeFromCart(productId);
         return;
       }
-      const updated = store.cart().map((c) =>
-        c.product._id === productId ? { ...c, quantity } : c
-      );
+      const updated = store
+        .cart()
+        .map((c) => (c.product._id === productId ? { ...c, quantity } : c));
       patchState(store, { cart: updated });
     },
   }))

@@ -1,32 +1,20 @@
 <section class="mx-auto max-w-6xl px-4 pt-24 pb-14 sm:px-6 lg:px-8">
-  <a
-    routerLink="/"
-    class="mb-4 inline-flex items-center text-xs text-slate-500 hover:text-sky-600"
-  >
-    <span class="material-symbols-rounded mr-1 text-base"> arrow_back </span>
-    Back to products
+  <a routerLink="/" class="mb-4 inline-flex items-center text-xs text-slate-500 hover:text-sky-600">
+    <span class="material-symbols-rounded inline-flex items-center mr-1 text-base"> <mat-icon>arrow_back</mat-icon> Back
+      to products</span>
+
   </a>
 
   <app-loader *ngIf="loading()" label="Loading product..."></app-loader>
 
-  <app-error-state
-    *ngIf="!loading() && error()"
-    [message]="error()!"
-    [showRetry]="true"
-    [onRetry]="reload"
-  ></app-error-state>
+  <app-error-state *ngIf="!loading() && error()" [message]="error()!" [showRetry]="true"
+    [onRetry]="reload"></app-error-state>
 
   <ng-container *ngIf="!loading() && !error() && product() as item">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <div
-        class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
-      >
+      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         <div class="aspect-square bg-slate-100">
-          <img
-            [src]="item.image"
-            [alt]="item.title"
-            class="h-full w-full object-cover"
-          />
+          <img [src]="item.image" [alt]="item.title" class="h-full w-full object-cover" />
         </div>
       </div>
 
@@ -36,11 +24,10 @@
             <app-badge *ngIf="item.category">
               {{ item.category }}
             </app-badge>
-            <app-rating [value]="4.6"></app-rating>
+            <app-rating [value]="productRating(item)" [reviews]="productReviews(item)"></app-rating>
           </div>
-          <h1
-            class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
-          >
+
+          <h1 class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
             {{ item.title }}
           </h1>
           <p class="text-sm text-slate-600">
@@ -59,7 +46,7 @@
         </div>
 
         <div class="flex flex-wrap gap-3 pt-2">
-          <app-button (click)="addToCart(item)" class="min-w-[160px]">
+          <app-button (click)="addToCart(item)" class="min-w-40">
             <span class="material-symbols-rounded text-base">
               <!-- add_shopping_cart -->
               Add to cart
@@ -81,10 +68,7 @@
           Based on similar categories
         </p>
       </div>
-      <app-product-list
-        [products]="recommended()"
-        (addToCart)="addToCart($event)"
-      ></app-product-list>
+      <app-product-list [products]="recommended()" (addToCart)="addToCart($event)"></app-product-list>
     </section>
   </ng-container>
 </section>
