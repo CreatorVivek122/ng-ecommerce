@@ -27,7 +27,7 @@ export class CartComponent {
     )
   );
 
-  tax = computed(() => Math.round(this.subtotal() * 0.18));
+  tax = computed(() => Math.round(this.subtotal() * 0.05));
   total = computed(() => this.subtotal() + this.tax());
 
   changeQty(id: string, qty: number) {

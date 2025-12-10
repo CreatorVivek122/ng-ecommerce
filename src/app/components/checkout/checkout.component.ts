@@ -20,7 +20,6 @@ import { Router } from '@angular/router';
     NgClass,
     FormsModule,
     RouterLink,
-    ButtonComponent,
     MatIconModule,
     GooglePayButtonModule,
     PaymentSuccessComponent,
@@ -91,7 +90,7 @@ export class CheckoutComponent {
   // If you want final bill including shipping/tax and discount:
   get total(): number {
     // discountedTotalSignal already = subtotal - couponDiscount
-    return this.discountedTotalSignal() + this.shipping + this.estimatedTax;
+      return  (this.subtotal + this.shipping + this.estimatedTax) - this.discountAmount;
   }
 
   applyDiscount() {
@@ -114,6 +113,8 @@ export class CheckoutComponent {
             this.couponService.setAppliedCoupon(res); // <-- critical
             this.appliedCouponCode = res.couponCode;
             this.discountAmount = res.discountAmount; // optional local copy
+            console.log(this.discountAmount);
+            
           } else {
             this.couponService.clearCoupon();
             this.appliedCouponCode = null;
