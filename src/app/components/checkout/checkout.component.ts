@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Type } from '@angular/core';
 import { NgIf, NgFor, NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,6 +7,10 @@ import { ButtonComponent } from '../ui/button/button.component';
 import { Coupon, CouponService } from '../../services/coupon.service';
 import { FormsModule } from '@angular/forms';
 import { ReadyToPayChangeResponse } from '@google-pay/button-angular';
+import { GooglePayButtonModule } from '@google-pay/button-angular';
+import { PaymentSuccessComponent } from '../ui/payment-success/payment-success.component';
+import { Router } from '@angular/router';
+// import type { GooglePayButton } from '@google-pay/button-angular';
 @Component({
   selector: 'app-checkout',
   standalone: true,
@@ -18,10 +22,14 @@ import { ReadyToPayChangeResponse } from '@google-pay/button-angular';
     RouterLink,
     ButtonComponent,
     MatIconModule,
+    GooglePayButtonModule,
+    PaymentSuccessComponent,
   ],
   templateUrl: './checkout.component.html',
 })
 export class CheckoutComponent {
+  private router = inject(Router);
+
   private store = inject(EcommerceStoreService);
   private couponService = inject(CouponService);
   discountAmountSignal = this.couponService.discountAmount;
@@ -30,7 +38,7 @@ export class CheckoutComponent {
   cart = this.store.cart;
 
   selectedShipping: 'free' | 'express' = 'free';
-  discountCode = ''
+  discountCode = '';
   appliedCouponCode: string | null = null;
   discountAmount = 0;
   applying = false;
@@ -43,7 +51,7 @@ export class CheckoutComponent {
 
   constructor(
     // if using inject() you can also do: private couponService = inject(CouponService);
-     couponService: CouponService
+    couponService: CouponService
   ) {}
 
   loadCouponFromDb(code: string) {
@@ -123,6 +131,84 @@ export class CheckoutComponent {
           this.applying = false;
         },
       });
+  }
+
+  paymentRequest: google.payments.api.PaymentDataRequest = {
+    apiVersion: 2,
+    apiVersionMinor: 0,
+    allowedPaymentMethods: [
+      {
+        type: 'CARD',
+        parameters: {
+          allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+          allowedCardNetworks: ['VISA', 'MASTERCARD', 'AMEX'],
+        },
+        tokenizationSpecification: {
+          type: 'PAYMENT_GATEWAY',
+          parameters: {
+            gateway: 'example', // demo only
+            gatewayMerchantId: 'exampleMerchantId',
+          },
+        },
+      },
+    ],
+    merchantInfo: {
+      merchantId: '12345678901234567890', // demo ID
+      merchantName: 'ShopLite Demo Store',
+    },
+    transactionInfo: {
+      totalPriceStatus: 'FINAL',
+      totalPriceLabel: 'Total',
+      totalPrice: '0.00', // will be updated in getter below
+      currencyCode: 'INR',
+      countryCode: 'IN',
+    },
+  };
+
+  // To always send the latest total to Google Pay, expose a getter:
+  get gpayPaymentRequest(): google.payments.api.PaymentDataRequest {
+    return {
+      ...this.paymentRequest,
+      transactionInfo: {
+        ...this.paymentRequest.transactionInfo,
+        totalPrice: this.total.toFixed(2),
+      },
+    };
+  }
+
+  showSuccess = false;
+
+  onLoadPaymentData(event: any) {
+    console.log('Google Pay payment data loaded', event.detail || event);
+
+    // 1) show success overlay
+    this.showSuccess = true;
+
+    // 2) clear cart + navigate home after a short delay
+    setTimeout(() => {
+      this.store.clearCart(); // empties global cart
+      this.showSuccess = false; // hides success modal if still visible
+      this.router.navigate(['/']); // redirect to home
+    }, 3000); // 1.5s so user can see the green tick
+  }
+
+  onSuccessClose() {
+    this.store.clearCart();
+    this.showSuccess = false;
+    this.router.navigate(['/']);
+  }
+
+  onPaymentAuthorized(
+    paymentData: google.payments.api.PaymentData
+  ): google.payments.api.PaymentAuthorizationResult {
+    // Google Pay expects a result; for demo just return success.
+    console.log('Payment authorized', paymentData);
+    return { transactionState: 'SUCCESS' };
+  }
+
+  onError(event: ErrorEvent) {
+    console.error('Google Pay error', event.error);
+    alert('Google Pay failed, please try again.');
   }
 
   proceedToPayment() {

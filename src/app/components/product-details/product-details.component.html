@@ -46,14 +46,16 @@
         </div>
 
         <div class="flex flex-wrap gap-3 pt-2">
-          <app-button (click)="addToCart(item)" class="min-w-40">
+          <app-button (click)="addToCart(item)" class="min-w-20">
             <span class="material-symbols-rounded text-base">
               <!-- add_shopping_cart -->
               Add to cart
             </span>
           </app-button>
           <app-button variant="outline" routerLink="/cart">
-            Go to cart
+            <span class="text-black border-blue-500">
+              Go to cart
+            </span>
           </app-button>
         </div>
       </div>

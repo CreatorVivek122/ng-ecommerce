@@ -255,9 +255,29 @@
       </dl>
 
       <!-- CTA -->
-      <app-button class="w-full mt-2 bg-black! hover:bg-slate-900!" (click)="proceedToPayment()">
+      <!-- <app-button class="w-full mt-2 bg-black! hover:bg-slate-900!" (click)="proceedToPayment()">
         Continue to payment
-      </app-button>
+      </app-button> -->
+
+      <!-- Google Pay test button -->
+<div class="mt-4">
+  <google-pay-button
+  environment="TEST"
+  buttonType="pay"
+  buttonColor="black"
+  buttonSizeMode="fill"
+  [paymentRequest]="gpayPaymentRequest"
+  (loadpaymentdata)="onLoadPaymentData($event)"
+  (error)="onError($event)"
+>
+</google-pay-button>
+</div>
     </aside>
+    
   </div>
 </section>
+
+<app-payment-success
+  *ngIf="showSuccess"
+  (close)="onSuccessClose()"
+></app-payment-success>

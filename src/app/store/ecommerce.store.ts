@@ -28,10 +28,8 @@ export const EcommerceStore = signalStore(
 
   withStorageSync({
     key: 'key',
-    select: ({ products, cart, selectedProduct }) => ({
+    select: ({ products }) => ({
       products,
-      cart,
-      selectedProduct,
     }),
   }),
 
